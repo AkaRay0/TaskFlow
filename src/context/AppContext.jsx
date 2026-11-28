@@ -1,3 +1,4 @@
+
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { emptyWorkspace, loadCloudWorkspace, saveCloudWorkspace, workspaceHash } from '../services/cloudWorkspace'
 import { clearData, createInitialData, loadData, saveData, uid } from '../services/storage'
@@ -18,46 +19,91 @@ export function AppProvider({ children }) {
   const [syncError, setSyncError] = useState('')
 
   useEffect(() => { document.documentElement.dataset.theme = data.settings.theme }, [data.settings.theme])
+
   const toast = useCallback((message, tone = 'success') => {
     const id = uid('toast')
     setToasts((items) => [...items, { id, message, tone }])
     setTimeout(() => setToasts((items) => items.filter((item) => item.id !== id)), 3500)
   }, [])
+
   const sync = useCallback(async (snapshot, migrationHash = null) => {
     if (!user) return false
-    setSyncStatus('syncing'); setSyncError('')
-    try { await saveCloudWorkspace(snapshot, migrationHash); setSyncStatus('saved'); return true }
-    catch (error) { setSyncStatus('error'); setSyncError(error.message); return false }
+    setSyncStatus('syncing')
+    setSyncError('')
+    try {
+      await saveCloudWorkspace(snapshot, migrationHash)
+      setSyncStatus('saved')
+      return true
+    } catch (error) {
+      setSyncStatus('error')
+      setSyncError(error.message)
+      return false
+    }
   }, [user])
+
   useEffect(() => {
     let active = true
-    if (!user) { setWorkspaceStatus('loading'); return () => { active = false } }
-    setWorkspaceStatus('loading'); setSyncStatus('idle')
+
+    if (!user) {
+      setWorkspaceStatus('loading')
+      return () => { active = false }
+    }
+
+    setWorkspaceStatus('loading')
+    setSyncStatus('idle')
+
     loadCloudWorkspace().then(({ data: cloudData, exists }) => {
       if (!active) return
-      if (exists) { setData(cloudData); localRef.current = cloudData; saveData(cloudData); setWorkspaceStatus('ready') }
-      else if (localRef.current?.projects?.length || localRef.current?.tasks?.length || localRef.current?.wishlists?.length || localRef.current?.wishes?.length) { setData(localRef.current); setWorkspaceStatus('migration') }
-      else { setData(emptyWorkspace()); setWorkspaceStatus('ready') }
-    }).catch((error) => { if (active) { setWorkspaceStatus('error'); setSyncError(error.message) } })
+
+      if (exists) {
+        setData(cloudData)
+        localRef.current = cloudData
+        saveData(cloudData)
+      } else {
+        const freshWorkspace = emptyWorkspace()
+        setData(freshWorkspace)
+        localRef.current = freshWorkspace
+        saveData(freshWorkspace)
+      }
+
+      setWorkspaceStatus('ready')
+    }).catch((error) => {
+      if (active) {
+        setWorkspaceStatus('error')
+        setSyncError(error.message)
+      }
+    })
+
     return () => { active = false }
   }, [user])
+
   useEffect(() => {
     if (!user || workspaceStatus !== 'ready') return undefined
     const timer = setTimeout(() => sync(data), 650)
     return () => clearTimeout(timer)
   }, [data, user, workspaceStatus, sync])
+
   const update = (recipe) => setData((previous) => {
     const draft = structuredClone(previous)
     const next = recipe(draft) || draft
-    saveData(next); localRef.current = next
+    saveData(next)
+    localRef.current = next
     return next
   })
+
   const activity = (draft, text) => draft.activity.unshift({ id: uid('activity'), text, createdAt: new Date().toISOString() })
+
   const resolveMigration = async (useLocal) => {
     const snapshot = useLocal ? structuredClone(localRef.current) : emptyWorkspace()
     const saved = await sync(snapshot, useLocal ? workspaceHash(snapshot) : null)
-    if (!saved) { toast(useLocal ? 'Не удалось перенести локальные данные. Они остались на устройстве.' : 'Не удалось создать облачное пространство.', 'error'); return false }
-    setData(snapshot); localRef.current = snapshot; saveData(snapshot); setWorkspaceStatus('ready')
+    if (!saved) {
+      toast(useLocal ? 'Не удалось перенести локальные данные. Они остались на устройстве.' : 'Не удалось создать облачное пространство.', 'error')
+      return false
+    }
+    setData(snapshot)
+    localRef.current = snapshot
+    saveData(snapshot)
+    setWorkspaceStatus('ready')
     if (useLocal) toast('Локальные данные перенесены в аккаунт.')
     return true
   }
@@ -88,6 +134,7 @@ export function AppProvider({ children }) {
     resetData: () => { clearData(); const next = createInitialData(); setData(next); localRef.current = next; saveData(next); toast('Рабочее пространство сброшено') },
     label: (type) => entityLabel[type] || type,
   }), [data, toasts, workspaceStatus, syncStatus, syncError, sync, toast])
+
   return <AppContext.Provider value={api}>{children}</AppContext.Provider>
 }
 
