@@ -1,0 +1,5 @@
+import { Cloud, ExternalLink, ShieldCheck } from 'lucide-react'
+
+export default function SetupRequired() {
+  return <main className="setup-shell"><section className="setup-card"><div className="auth-icon"><Cloud size={23}/></div><p className="eyebrow">ТРЕБУЕТСЯ ПОДКЛЮЧЕНИЕ</p><h1>Подключите Supabase</h1><p>TaskFlow использует настоящую авторизацию и облачное хранилище. Для запуска добавьте параметры своего проекта Supabase в файл <code>.env</code>.</p><ol><li>Создайте проект в Supabase.</li><li>Выполните SQL-миграцию из <code>supabase/migrations/20261128_taskflow.sql</code>.</li><li>Скопируйте <code>.env.example</code> в <code>.env</code> и добавьте URL с publishable (или anon) ключом.</li><li>Перезапустите Vite.</li></ol><a className="button button-primary" href="https://supabase.com/dashboard" target="_blank" rel="noreferrer">Открыть Supabase <ExternalLink size={16}/></a><p className="setup-note"><ShieldCheck size={15}/>Service Role Key здесь не используется и не должен попадать в браузер.</p></section></main>
+}
