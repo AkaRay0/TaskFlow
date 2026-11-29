@@ -5,21 +5,32 @@
       <stop offset="0" stop-color="#201d34"/>
       <stop offset="1" stop-color="#080711"/>
     </linearGradient>
+
     <linearGradient id="white" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff"/>
+      <stop offset="0" stop-color="#ffffff"/>
       <stop offset="1" stop-color="#e8e4ff"/>
     </linearGradient>
+
     <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#b17aff"/>
       <stop offset="1" stop-color="#7137f5"/>
     </linearGradient>
   </defs>
 
-  <rect x="170" y="169" width="902" height="902" rx="230" fill="url(#bg)"/>
+  <!-- Background -->
+  <rect x="170" y="169" width="902" height="902"
+        rx="230" fill="url(#bg)"/>
 
-  <path d="M393 393H949L881 500H612L507 791H397L501 500H323Z"
-        fill="url(#white)"/>
+  <!-- Enlarged TF logo -->
+  <g transform="translate(624 624) scale(1.25) translate(-624 -624)">
+    <path
+      d="M393 393H949L881 500H612L507 791H397L501 500H323Z"
+      fill="url(#white)"
+    />
 
-  <path d="M639 542H920L861 635H685L667 685H829L772 776H639L616 835L503 924Z"
-        fill="url(#purple)"/>
+    <path
+      d="M639 542H920L861 635H685L667 685H829L772 776H639L616 835L503 924Z"
+      fill="url(#purple)"
+    />
+  </g>
 </svg>
