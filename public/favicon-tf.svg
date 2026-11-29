@@ -1,13 +1,12 @@
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 1248">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="170 169 902 902">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#201d34"/>
-      <stop offset="0.5" stop-color="#100e1d"/>
       <stop offset="1" stop-color="#080711"/>
     </linearGradient>
     <linearGradient id="white" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0" stop-color="#fff"/>
       <stop offset="1" stop-color="#e8e4ff"/>
     </linearGradient>
     <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
@@ -16,16 +15,11 @@
     </linearGradient>
   </defs>
 
-  <rect width="1248" height="1248" fill="#000"/>
   <rect x="170" y="169" width="902" height="902" rx="230" fill="url(#bg)"/>
 
-  <path
-    d="M393 393 H949 L881 500 H612 L507 791 H397 L501 500 H323 Z"
-    fill="url(#white)"
-  />
+  <path d="M393 393H949L881 500H612L507 791H397L501 500H323Z"
+        fill="url(#white)"/>
 
-  <path
-    d="M639 542 H920 L861 635 H685 L667 685 H829 L772 776 H639 L616 835 L503 924 Z"
-    fill="url(#purple)"
-  />
+  <path d="M639 542H920L861 635H685L667 685H829L772 776H639L616 835L503 924Z"
+        fill="url(#purple)"/>
 </svg>
